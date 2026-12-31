@@ -3,466 +3,134 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Admin Dashboard - Visitor Analytics">
-    <title>Admin Dashboard - Visitor Analytics</title>
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Chart.js for visualizations -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>threwbew visits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..800&display=swap">
     <link rel="stylesheet" href="admin-styles.css">
 </head>
 
 <body>
-    <!-- Login Screen -->
-    <div id="loginScreen" class="login-screen">
-        <div class="login-container">
-            <div class="login-header">
-                <div class="login-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
-                    </svg>
-                </div>
-                <h1>Admin Dashboard</h1>
-                <p>Enter your credentials to access visitor analytics</p>
-            </div>
+    <p class="page-message" id="startMessage" role="status">Loading...</p>
 
-            <form id="loginForm" class="login-form">
-                <div class="form-group">
-                    <label for="adminUsername">Username</label>
-                    <div class="input-wrapper">
-                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                        <input type="text" id="adminUsername" placeholder="Enter username" required
-                            autocomplete="username">
-                    </div>
-                </div>
+    <main class="login" id="loginScreen" hidden>
+        <h1>threwbew visits</h1>
+        <form id="loginForm">
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="username" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password" required>
+            <button type="submit" class="button button-main" id="loginBtn">Sign in</button>
+            <p class="error" id="loginError" role="alert"></p>
+        </form>
+    </main>
 
-                <div class="form-group">
-                    <label for="adminPassword">Password</label>
-                    <div class="input-wrapper">
-                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                        </svg>
-                        <input type="password" id="adminPassword" placeholder="Enter password" required
-                            autocomplete="current-password">
-                        <button type="button" class="toggle-password" id="togglePassword">
-                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="error-message" id="loginError" style="display: none;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="8" x2="12" y2="12"></line>
-                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                    </svg>
-                    <span>Invalid credentials. Please try again.</span>
-                </div>
-
-                <button type="submit" class="login-btn" id="loginBtn">
-                    <span>Sign In</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Dashboard Screen -->
-    <div id="dashboardScreen" class="dashboard-screen" style="display: none;">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="logo">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
-                    </svg>
-                    <span>Admin Panel</span>
-                </div>
-            </div>
-
-            <nav class="sidebar-nav">
-                <a href="#" class="nav-item active" data-view="overview">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="14" width="7" height="7"></rect>
-                        <rect x="3" y="14" width="7" height="7"></rect>
-                    </svg>
-                    <span>Overview</span>
-                </a>
-                <a href="#" class="nav-item" data-view="visitors">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="9" cy="7" r="4"></circle>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    </svg>
-                    <span>Visitors</span>
-                </a>
-                <a href="#" class="nav-item" data-view="analytics">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="12" y1="20" x2="12" y2="10"></line>
-                        <line x1="18" y1="20" x2="18" y2="4"></line>
-                        <line x1="6" y1="20" x2="6" y2="16"></line>
-                    </svg>
-                    <span>Analytics</span>
-                </a>
-                <a href="#" class="nav-item" data-view="monitored">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                    </svg>
-                    <span>Monitored IPs</span>
-                </a>
+    <div id="dashboard" hidden>
+        <header class="top">
+            <h1>threwbew visits</h1>
+            <nav aria-label="Pages">
+                <button type="button" data-page="visits" aria-current="page">Visits</button>
+                <button type="button" data-page="statistics">Statistics</button>
             </nav>
+            <button type="button" class="button" id="logoutBtn">Sign out</button>
+        </header>
 
-            <div class="sidebar-footer">
-                <button class="logout-btn" id="logoutBtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                        <polyline points="16 17 21 12 16 7"></polyline>
-                        <line x1="21" y1="12" x2="9" y2="12"></line>
-                    </svg>
-                    <span>Logout</span>
-                </button>
+        <main>
+            <div class="toolbar">
+                <div class="choices" role="group" aria-label="Dates">
+                    <button type="button" data-range="today" aria-pressed="false">Today</button>
+                    <button type="button" data-range="7" aria-pressed="true">7 days</button>
+                    <button type="button" data-range="30" aria-pressed="false">30 days</button>
+                    <button type="button" data-range="all" aria-pressed="false">All</button>
+                </div>
+                <button type="button" class="button" id="refreshBtn">Refresh</button>
+                <p class="load-status" id="loadStatus" role="status"></p>
+                <button type="button" class="button" id="loadOlderBtn" hidden>Load older records</button>
             </div>
-        </aside>
+            <div class="error-box" id="loadError" role="alert" hidden>
+                <p id="loadErrorText"></p>
+                <button type="button" class="button" id="retryBtn">Try again</button>
+            </div>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Header -->
-            <header class="dashboard-header">
-                <div class="header-left">
-                    <h1 id="pageTitle">Overview</h1>
-                    <p id="pageSubtitle">Real-time visitor analytics and insights</p>
+            <!-- Page 1: visits -->
+            <div id="visitsPage">
+                <div class="groups" role="group" aria-label="Show">
+                    <button type="button" class="group group-visitors" data-group="visitors" aria-pressed="true">
+                        <span class="group-count" id="visitorCount">–</span> <span>Visitors</span>
+                    </button>
+                    <button type="button" class="group group-mine" data-group="mine" aria-pressed="false">
+                        <span class="group-count" id="mineCount">–</span> <span>My devices</span>
+                    </button>
                 </div>
-                <div class="header-right">
-                    <div class="refresh-btn" id="refreshBtn" title="Refresh Data">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="23 4 23 10 17 10"></polyline>
-                            <polyline points="1 20 1 14 7 14"></polyline>
-                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-                        </svg>
-                    </div>
-                    <div class="user-profile">
-                        <div class="user-avatar">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="12" cy="7" r="4"></circle>
-                            </svg>
-                        </div>
-                        <span class="user-name">Admin</span>
-                    </div>
-                </div>
-            </header>
 
-            <!-- Overview View -->
-            <div id="overviewView" class="view-content active">
-                <!-- Stats Cards -->
+                <section id="summary" aria-label="Visitor totals">
+                    <dl class="totals">
+                        <div><dt>Visits</dt><dd id="totalVisits">–</dd></div>
+                        <div><dt>Average stay</dt><dd id="averageStay">–</dd></div>
+                        <div><dt>Most opened page</dt><dd id="topPage">–</dd></div>
+                    </dl>
+                    <h2>Visits by hour <span class="note">Dhaka time</span></h2>
+                    <ol class="hours" id="hours"></ol>
+                </section>
+
+                <section id="devicePanel" aria-labelledby="devicesTitle" hidden>
+                    <h2 id="devicesTitle">My devices</h2>
+                    <ul class="device-list" id="deviceList"></ul>
+                    <p class="error" id="deviceError" role="alert"></p>
+
+                    <div class="forms">
+                        <form id="ownerForm">
+                            <h3>Add a device</h3>
+                            <p>Open <strong>threwbew.com/my-device.html</strong> on the device and copy its owner ID.</p>
+                            <label for="ownerName">Name</label>
+                            <input type="text" id="ownerName" maxlength="60" placeholder="My phone" required>
+                            <label for="ownerId">Owner ID</label>
+                            <input type="text" id="ownerId" autocomplete="off" spellcheck="false" required>
+                            <button type="submit" class="button button-main">Add device</button>
+                            <p class="form-status" id="ownerStatus" role="status"></p>
+                        </form>
+
+                        <form id="oldForm">
+                            <h3>Match old visits</h3>
+                            <p>For visits saved before owner IDs existed. New visits are never matched this way.</p>
+                            <label for="oldName">Name</label>
+                            <input type="text" id="oldName" maxlength="60" placeholder="My phone" required>
+                            <label for="oldIp">IP address</label>
+                            <input type="text" id="oldIp" autocomplete="off" spellcheck="false" required>
+                            <label for="oldModel">Device model <span class="note">leave empty to match the IP alone</span></label>
+                            <input type="text" id="oldModel" maxlength="100" autocomplete="off" spellcheck="false">
+                            <button type="submit" class="button button-main" id="checkBtn">Check matches</button>
+                            <div id="oldResult" role="status"></div>
+                            <button type="button" class="button button-main" id="saveRuleBtn" hidden></button>
+                        </form>
+                    </div>
+                </section>
+
+                <section aria-labelledby="listTitle">
+                    <div class="list-head">
+                        <h2 id="listTitle">Visitors</h2>
+                        <label class="sr-only" for="search">Search visits</label>
+                        <input type="search" id="search" placeholder="Search IP, place or device">
+                        <button type="button" class="button" id="exportBtn">Export CSV</button>
+                    </div>
+                    <ul class="legend" id="legend" aria-label="Page colors"></ul>
+                    <p class="list-message" id="listMessage" role="status"></p>
+                    <ol class="visits" id="visitList"></ol>
+                    <button type="button" class="button" id="moreBtn" hidden>Show more visits</button>
+                </section>
+            </div>
+
+            <!-- Page 2: statistics -->
+            <div id="statisticsPage" hidden>
+                <h2>Visitor statistics</h2>
+                <p class="note">Each visit counts once. My devices are left out.</p>
                 <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon purple">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            </svg>
-                        </div>
-                        <div class="stat-content">
-                            <div class="stat-label">Total Visitors</div>
-                            <div class="stat-value" id="totalVisitors">0</div>
-                            <div class="stat-change positive">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                                    <polyline points="17 6 23 6 23 12"></polyline>
-                                </svg>
-                                <span id="visitorGrowth">+0%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon blue">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                        </div>
-                        <div class="stat-content">
-                            <div class="stat-label">Countries</div>
-                            <div class="stat-value" id="totalCountries">0</div>
-                            <div class="stat-info">Unique locations</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon green">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                <line x1="8" y1="21" x2="16" y2="21"></line>
-                                <line x1="12" y1="17" x2="12" y2="21"></line>
-                            </svg>
-                        </div>
-                        <div class="stat-content">
-                            <div class="stat-label">Desktop Users</div>
-                            <div class="stat-value" id="desktopUsers">0</div>
-                            <div class="stat-info">Device type</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon orange">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                            </svg>
-                        </div>
-                        <div class="stat-content">
-                            <div class="stat-label">Mobile Users</div>
-                            <div class="stat-value" id="mobileUsers">0</div>
-                            <div class="stat-info">Device type</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Charts -->
-                <div class="charts-grid">
-                    <div class="chart-card">
-                        <div class="chart-header">
-                            <h3>Visitor Trends</h3>
-                            <p>Last 7 days</p>
-                        </div>
-                        <div class="chart-container">
-                            <canvas id="visitorTrendsChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="chart-card">
-                        <div class="chart-header">
-                            <h3>Device Distribution</h3>
-                            <p>All time</p>
-                        </div>
-                        <div class="chart-container">
-                            <canvas id="deviceChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Top Locations -->
-                <div class="table-card">
-                    <div class="table-header">
-                        <h3>Top Locations</h3>
-                        <p>Most active countries</p>
-                    </div>
-                    <div class="table-container">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Country</th>
-                                    <th>Visitors</th>
-                                    <th>Percentage</th>
-                                    <th>Chart</th>
-                                </tr>
-                            </thead>
-                            <tbody id="topLocationsTable">
-                                <tr>
-                                    <td colspan="4" class="loading-cell">Loading data...</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Visitors View -->
-            <div id="visitorsView" class="view-content">
-                <div class="table-card">
-                    <div class="table-header">
-                        <div>
-                            <h3>All Visitors</h3>
-                            <p>Complete visitor log with details</p>
-                        </div>
-                        <div class="table-actions">
-                            <input type="text" id="searchInput" class="search-input" placeholder="Search visitors...">
-                            <button class="export-btn" id="exportBtn">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                                Export CSV
-                            </button>
-                        </div>
-                    </div>
-                    <div class="table-container">
-                        <table class="data-table visitors-table">
-                            <thead>
-                                <tr>
-                                    <th>Timestamp</th>
-                                    <th>IP Address</th>
-                                    <th>Location</th>
-                                    <th>Device</th>
-                                    <th>Browser</th>
-                                    <th>OS</th>
-                                    <th>ISP</th>
-                                </tr>
-                            </thead>
-                            <tbody id="visitorsTable">
-                                <tr>
-                                    <td colspan="7" class="loading-cell">Loading visitors...</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <!-- Pagination Controls -->
-                    <div class="pagination-container">
-                        <div class="pagination-info" id="paginationInfo">Showing 0-0 of 0</div>
-                        <div class="pagination-controls">
-                            <button class="pagination-btn" id="prevPageBtn" disabled>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
-                                    height="16">
-                                    <polyline points="15 18 9 12 15 6"></polyline>
-                                </svg>
-                                Previous
-                            </button>
-                            <button class="pagination-btn" id="nextPageBtn" disabled>
-                                Next
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
-                                    height="16">
-                                    <polyline points="9 18 15 12 9 6"></polyline>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Analytics View -->
-            <div id="analyticsView" class="view-content">
-                <div class="charts-grid">
-                    <div class="chart-card">
-                        <div class="chart-header">
-                            <h3>Browser Distribution</h3>
-                            <p>Popular browsers</p>
-                        </div>
-                        <div class="chart-container">
-                            <canvas id="browserChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="chart-card">
-                        <div class="chart-header">
-                            <h3>Operating Systems</h3>
-                            <p>OS breakdown</p>
-                        </div>
-                        <div class="chart-container">
-                            <canvas id="osChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Device Visits Table (New) -->
-                <div class="table-card" style="margin-bottom: 2rem;">
-                    <div class="table-header">
-                        <h3>Visits per Device</h3>
-                        <p>Unique devices tracked by IP & Model</p>
-                    </div>
-                    <div class="table-container">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Device / IP</th>
-                                    <th>Location</th>
-                                    <th>ISP</th>
-                                    <th>Last Visit</th>
-                                    <th>Total Visits</th>
-                                </tr>
-                            </thead>
-                            <tbody id="deviceVisitsTable">
-                                <tr>
-                                    <td colspan="4" class="loading-cell">Loading data...</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="table-card">
-                    <div class="table-header">
-                        <h3>ISP Distribution</h3>
-                        <p>Internet Service Providers</p>
-                    </div>
-                    <div class="table-container">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>ISP</th>
-                                    <th>Visitors</th>
-                                    <th>Percentage</th>
-                                </tr>
-                            </thead>
-                            <tbody id="ispTable">
-                                <tr>
-                                    <td colspan="3" class="loading-cell">Loading data...</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Monitored IPs View -->
-            <div id="monitoredView" class="view-content">
-                <div class="table-card">
-                    <div class="table-header">
-                        <div>
-                            <h3>Monitored IP Addresses</h3>
-                            <p>Tracking visits from: <code
-                                    style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 2px 6px; border-radius: 3px; font-size: 0.9em;">37.111.193.184</code>
-                                and <code
-                                    style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 2px 6px; border-radius: 3px; font-size: 0.9em;">27.147.182.17</code>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="table-container">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>IP Address</th>
-                                    <th>Timestamp</th>
-                                    <th>Location</th>
-                                    <th>Device</th>
-                                    <th>Browser</th>
-                                    <th>OS</th>
-                                    <th>ISP</th>
-                                </tr>
-                            </thead>
-                            <tbody id="monitoredIpTable">
-                                <tr>
-                                    <td colspan="7" class="loading-cell">Loading data...</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    <section aria-labelledby="deviceStats"><h3 id="deviceStats">Devices</h3><ol class="stat-list" id="statDevice"></ol></section>
+                    <section aria-labelledby="browserStats"><h3 id="browserStats">Browsers</h3><ol class="stat-list" id="statBrowser"></ol></section>
+                    <section aria-labelledby="countryStats"><h3 id="countryStats">Countries</h3><ol class="stat-list" id="statCountry"></ol></section>
+                    <section aria-labelledby="ispStats"><h3 id="ispStats">Internet providers</h3><ol class="stat-list" id="statIsp"></ol></section>
                 </div>
             </div>
         </main>
